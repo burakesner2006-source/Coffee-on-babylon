@@ -65,6 +65,472 @@
       border-radius: 999px;
     }
     .tabs {
-      display:
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 2px 6px;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+      transition: background 0.3s ease;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .menu-section { margin-top: 20px; }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sec-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .card.picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent) inset;
+    }
+    .card.night-card {
+      background: rgba(7, 20, 58, 0.45);
+      border-color: rgba(255, 198, 112, 0.32);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-name { font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .price {
+      flex: 0 0 auto;
+      background: rgba(255, 78, 34, 0.22);
+      border: 1px solid rgba(255, 120, 80, 0.55);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-align: right;
+      max-width: 48%;
+    }
+    .desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.16);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: #fff;
+      color: #083AF2;
+      border-color: #fff;
+    }
+    body.night .chip.selected {
+      color: #07143A;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .pick-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .card.picked .pick-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .note-box {
+      margin-top: 26px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      font-style: italic;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent);
+    }
+    .bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, rgba(8, 30, 120, 0.88) 35%);
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+    body.night .bar { background: linear-gradient(transparent, rgba(7, 20, 58, 0.94) 35%); }
+    .order-btn {
+      width: 100%;
+      max-width: 532px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .count {
+      background: #fff;
+      color: var(--accent);
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      padding: 0 6px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 40;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      color: #0b1957;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+    .modal-box h3 { font-size: 20px; color: var(--accent); margin-bottom: 10px; }
+    .modal-box ul {
+      text-align: left;
+      list-style: none;
+      background: #f2f4ff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .modal-box li { padding: 3px 0; }
+    .modal-box p { font-size: 14px; line-height: 1.45; margin-bottom: 16px; }
+    .modal-close {
+      background: #083AF2;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <svg class="sun" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="9" stroke="#FF4E22" stroke-width="3.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#FF4E22"/>
+        <g stroke="#FF4E22" stroke-width="3.5" stroke-linecap="round">
+          <line x1="32" y1="6" x2="32" y2="15"/>
+          <line x1="32" y1="49" x2="32" y2="58"/>
+          <line x1="6" y1="32" x2="15" y2="32"/>
+          <line x1="49" y1="32" x2="58" y2="32"/>
+          <line x1="13.6" y1="13.6" x2="20" y2="20"/>
+          <line x1="44" y1="44" x2="50.4" y2="50.4"/>
+          <line x1="50.4" y1="13.6" x2="44" y2="20"/>
+          <line x1="20" y1="44" x2="13.6" y2="50.4"/>
+        </g>
+      </svg>
+      <div class="logo">
+        <span class="top">COFFEE</span>
+        <span class="bot">ON BABYLON</span>
+      </div>
+      <div class="sub">COFFEE ON BABYLON</div>
+      <div class="badge">• Ev Şubesi • Kağıthane • Sadece Davetlilere</div>
+    </header>
 
-    
+    <nav class="tabs" aria-label="Menü kategorileri">
+      <button type="button" class="tab active" data-filter="all">Tümü</button>
+      <button type="button" class="tab" data-filter="espresso">Espresso Bar</button>
+      <button type="button" class="tab" data-filter="soguk">Soğuk</button>
+      <button type="button" class="tab" data-filter="ucuncu">3. Nesil</button>
+      <button type="button" class="tab" data-filter="turk">Türk Kahvesi</button>
+      <button type="button" class="tab" data-filter="cay">Çay &amp; Soda</button>
+      <button type="button" class="tab" data-filter="aksam">Akşam Vardiyası</button>
+    </nav>
+
+    <main>
+      <section class="menu-section" data-cat="espresso">
+        <h2 class="sec-title">Espresso Bar <span class="sec-note">58 mm · Brazil Mogiana</span></h2>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Espresso</div><span class="price">1 sıcak gülümseme</span></div>
+          <p class="desc">Taze öğütülmüş tek veya double shot, kreması üstünde.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Americano</div><span class="price">1 taze dedikodu</span></div>
+          <p class="desc">Double espresso ve sıcak su; uyanmak için birebir.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Cortado</div><span class="price">Güzel bir iltifat</span></div>
+          <p class="desc">Eşit oran espresso ve kadife gibi sıcak süt.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Flat White</div><span class="price">Bardağı makineye koyma</span></div>
+          <p class="desc">Double shot espresso ve incecik mikro-köpük.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Cappuccino</div><span class="price">Tatlı sözü</span></div>
+          <p class="desc">Bol köpüklü, dengeli klasik İtalyan.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Sıcak Latte</div><span class="price">5 dk keyifli muhabbet</span></div>
+          <p class="desc">Espresso ve ipeksi sıcak süt. Şurup seçebilirsin:</p>
+          <div class="chips">
+            <button type="button" class="chip selected">Sade</button>
+            <button type="button" class="chip">Süt Reçeli</button>
+            <button type="button" class="chip">Karamel</button>
+            <button type="button" class="chip">Fındık</button>
+          </div>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Tahin Pekmezli Latte</div><span class="price">2 tur dedikodu</span></div>
+          <p class="desc">Evimizin imzası! Double espresso, sıcak süt, gerçek tahin ve pekmez.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+
+      <section class="menu-section" data-cat="soguk">
+        <h2 class="sec-title">Soğuk Kahveler <span class="sec-note">Bol buzlu</span></h2>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Iced Americano</div><span class="price">Müzik seçme hakkı</span></div>
+          <p class="desc">Buz, soğuk su ve double espresso.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Iced Latte</div><span class="price">1 hikaye paylaşımı</span></div>
+          <p class="desc">Soğuk süt, buz ve espresso. Şurup seçebilirsin:</p>
+          <div class="chips">
+            <button type="button" class="chip selected">Sade</button>
+            <button type="button" class="chip">Süt Reçeli</button>
+            <button type="button" class="chip">Karamel</button>
+            <button type="button" class="chip">Fındık</button>
+          </div>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+
+      <section class="menu-section" data-cat="ucuncu">
+        <h2 class="sec-title">3. Nesil &amp; Filtre <span class="sec-note">Bekleme: 3-4 dk</span></h2>
+
+        <article class="card">
+          <div class="row"><div class="item-name">V60</div><span class="price">Sabır + 1 anı</span></div>
+          <p class="desc">Elle pour-over demleme; aroması berrak, sohbeti uzun.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Chemex</div><span class="price">Ortak sohbet sözü</span></div>
+          <p class="desc">Paylaşımlık sürahi demleme; kalabalık masanın favorisi.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">AeroPress</div><span class="price">Playlist önerisi</span></div>
+          <p class="desc">Basınçlı, temiz gövdeli hızlı demleme.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">French Press</div><span class="price">İyi ki geldin indirimi</span></div>
+          <p class="desc">Dolgun gövdeli klasik ev demlemesi.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Moka Pot</div><span class="price">Bir dahakine çekirdek</span></div>
+          <p class="desc">Ocak üstü yoğun İtalyan usulü kahve.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Filtre Kahve</div><span class="price">Peşin güleryüz</span></div>
+          <p class="desc">Acelesi olanlara hızlı kurtarıcı.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+
+      <section class="menu-section" data-cat="turk">
+        <h2 class="sec-title">Türk Kahvesi <span class="sec-note">Su ikramıyla</span></h2>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Türk Kahvesi (Tek)</div><span class="price">Fal bakmak serbest</span></div>
+          <p class="desc">Klasik fincan, bol köpüklü. Şeker tercihi:</p>
+          <div class="chips">
+            <button type="button" class="chip selected">Sade</button>
+            <button type="button" class="chip">Orta</button>
+            <button type="button" class="chip">Şekerli</button>
+          </div>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Türk Kahvesi (Double)</div><span class="price">Ağır dedikodu (faizsiz)</span></div>
+          <p class="desc">Büyük boy, uzun oturmalara özel. Şeker tercihi:</p>
+          <div class="chips">
+            <button type="button" class="chip selected">Sade</button>
+            <button type="button" class="chip">Orta</button>
+            <button type="button" class="chip">Şekerli</button>
+          </div>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+
+      <section class="menu-section" data-cat="cay">
+        <h2 class="sec-title">Çay &amp; Soda <span class="sec-note">Ferah &amp; klasik</span></h2>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Demleme Çay</div><span class="price">Bitmeyen sohbet</span></div>
+          <p class="desc">Taze dem, ince belli bardakta klasik ev keyfi.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Sade Soda</div><span class="price">Eski defterleri kapatma</span></div>
+          <p class="desc">Buz gibi maden suyu; istersen limon dilimiyle.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><div class="item-name">Limonlu / Elmalı Soda</div><span class="price">Ferahlık vergisi</span></div>
+          <p class="desc">Maden suyu, taze limon veya yeşil elma şurubu.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+
+      <section class="menu-section" data-cat="aksam">
+        <h2 class="sec-title">Akşam Vardiyası <span class="sec-note">Kokteyl Bar</span></h2>
+
+        <article class="card night-card">
+          <div class="row"><div class="item-name">Cin Tonik</div><span class="price">Gece dedikodusu v2</span></div>
+          <p class="desc">Gordon's veya Beefeater cin, buz ve limon (tonik stok durumuna göre).</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card night-card">
+          <div class="row"><div class="item-name">Yeşil Elmalı Cin</div><span class="price">DJ koltuğu</span></div>
+          <p class="desc">Cin, yeşil elma şurubu, limon ve bol buzlu soda.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card night-card">
+          <div class="row"><div class="item-name">Vodka Sour</div><span class="price">1 dürüst itiraf</span></div>
+          <p class="desc">Absolut votka, taze limon suyu ve şeker şurubu; shaker'dan taze.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+
+        <article class="card night-card">
+          <div class="row"><div class="item-name">Limoncello Spritz</div><span class="price">İkinci tur izni</span></div>
+          <p class="desc">Soğutulmuş limoncello, soda ve buz eşliğinde ferah final.</p>
+          <div class="card-foot"><button type="button" class="pick-btn">Seç</button></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="note-box">
+      “Not: Fiyatlarımız semboliktir ama dedikodu borcu faizlidir. Wi-Fi şifresi ve kumanda yerini ev sahibine sorabilirsiniz.”
+    </div>
+    <div class="footer">✦ COFFEE ON BABYLON • EV ŞUBESİ</div>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="order-btn" id="order-btn">
+      Baristaya İlet <span class="count" id="order-count">0</span>
+    </butt
